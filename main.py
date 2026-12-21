@@ -1,15 +1,15 @@
 import os
 
-# Funniest excuse for missing a meeting: one sentence, at most 20 words.
-LINE = "Sorry, my calendar reminded me so aggressively I assumed it was a scam and blocked it."
-assert len(LINE.split()) <= 20, len(LINE.split())
+# One-line excuse for missing a meeting, twenty words at most.
+EXCUSE = "My calendar app staged a coup, renamed the meeting 'free time', and I believed it."
+assert len(EXCUSE.split()) <= 20, "excuse too long"
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def write_entry():
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(EXCUSE + "\n")
 
 if __name__ == "__main__":
-    main()
+    write_entry()
